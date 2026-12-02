@@ -1,3 +1,58 @@
+/* Shared design tokens. Keep component-specific dimensions independent. */
+:root {
+    /* Theme colors */
+    --color-primary: #263547;
+    --color-secondary: #34495e;
+    --color-navigation: #182330;
+    --color-accent: #3f7cac;
+    --color-text: #2b2b2b;
+    --color-background: #f3f5f7;
+    --color-surface: white;
+    --color-header-muted: #dbe4ec;
+    --color-link: #245f91;
+    --color-link-hover: #163d5e;
+    --color-code-background: #eef2f5;
+    --color-card-background: #fafbfc;
+    --color-border: #d9e0e6;
+    --color-note-background: #eef5fa;
+    --color-video-background: #000;
+    --color-subheading-border: #e2e7eb;
+    --color-footer-text: #666;
+    --color-footer-background: #e6eaee;
+
+    /* Typography */
+    --font-body: Arial, Helvetica, sans-serif;
+    --font-code: Consolas, Monaco, "Courier New", monospace;
+    --line-height-body: 1.65;
+    --font-size-title: 2.6rem;
+    --font-size-subtitle: 1.2rem;
+    --font-size-heading: 1.75rem;
+    --font-size-title-mobile: 2rem;
+
+    /* Layout and component dimensions */
+    --content-max-width: 1050px;
+    --content-gutter: 1.5rem;
+    --content-gutter-mobile: 0.75rem;
+    --section-padding: 2rem;
+    --section-padding-mobile: 1.25rem;
+    --section-radius: 8px;
+    --card-radius: 7px;
+    --code-block-radius: 6px;
+    --inline-code-radius: 3px;
+    --video-radius: 8px;
+    --card-padding: 1.4rem;
+    --grid-gap: 1.25rem;
+    --portfolio-card-min-width: 220px;
+    --enhancement-card-min-width: 250px;
+    --architecture-card-min-width: 300px;
+    --artifact-card-min-width: 280px;
+    --section-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --nav-accent-width: 3px;
+    --callout-accent-width: 4px;
+    --nav-transition-duration: 0.2s;
+    --video-aspect-padding: 56.25%;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -8,10 +63,10 @@ html {
 
 body {
     margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.65;
-    color: #2b2b2b;
-    background-color: #f3f5f7;
+    font-family: var(--font-body);
+    line-height: var(--line-height-body);
+    color: var(--color-text);
+    background-color: var(--color-background);
 }
 
 /* Header */
@@ -19,20 +74,20 @@ body {
 header {
     padding: 3rem 1.5rem;
     text-align: center;
-    background-color: #263547;
-    color: white;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
 }
 
 header h1 {
     margin: 0;
-    font-size: 2.6rem;
+    font-size: var(--font-size-title);
     line-height: 1.2;
 }
 
 header p {
     margin: 0.5rem 0 0;
-    font-size: 1.2rem;
-    color: #dbe4ec;
+    font-size: var(--font-size-subtitle);
+    color: var(--color-header-muted);
 }
 
 /* Navigation */
@@ -41,43 +96,43 @@ nav {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    background-color: #182330;
-    border-bottom: 3px solid #3f7cac;
+    background-color: var(--color-navigation);
+    border-bottom: var(--nav-accent-width) solid var(--color-accent);
 }
 
 nav a {
     padding: 1rem 1.25rem;
-    color: white;
+    color: var(--color-surface);
     text-decoration: none;
     transition:
-        background-color 0.2s ease,
-        color 0.2s ease;
+        background-color var(--nav-transition-duration) ease,
+        color var(--nav-transition-duration) ease;
 }
 
 nav a:hover,
 nav a:focus {
-    background-color: #34495e;
+    background-color: var(--color-secondary);
 }
 
 nav a[aria-current="page"] {
-    background-color: #3f7cac;
+    background-color: var(--color-accent);
     font-weight: bold;
 }
 
 /* Main layout */
 
 main {
-    max-width: 1050px;
+    max-width: var(--content-max-width);
     margin: 2rem auto;
-    padding: 0 1.5rem;
+    padding: 0 var(--content-gutter);
 }
 
 section {
     margin-bottom: 1.5rem;
-    padding: 2rem;
-    background-color: white;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    padding: var(--section-padding);
+    background-color: var(--color-surface);
+    border-radius: var(--section-radius);
+    box-shadow: var(--section-shadow);
 }
 
 section:last-child {
@@ -89,15 +144,15 @@ section:last-child {
 h2 {
     margin-top: 0;
     margin-bottom: 1rem;
-    color: #263547;
-    font-size: 1.75rem;
+    color: var(--color-primary);
+    font-size: var(--font-size-heading);
     line-height: 1.3;
 }
 
 h3 {
     margin-top: 1.5rem;
     margin-bottom: 0.75rem;
-    color: #34495e;
+    color: var(--color-secondary);
     line-height: 1.35;
 }
 
@@ -107,12 +162,12 @@ p {
 }
 
 a {
-    color: #245f91;
+    color: var(--color-link);
 }
 
 a:hover,
 a:focus {
-    color: #163d5e;
+    color: var(--color-link-hover);
 }
 
 /* Lists */
@@ -135,21 +190,21 @@ li {
 pre {
     overflow-x: auto;
     padding: 1.25rem;
-    border-radius: 6px;
-    background-color: #eef2f5;
-    border-left: 4px solid #3f7cac;
+    border-radius: var(--code-block-radius);
+    background-color: var(--color-code-background);
+    border-left: var(--callout-accent-width) solid var(--color-accent);
     line-height: 1.45;
 }
 
 code {
-    font-family: Consolas, Monaco, "Courier New", monospace;
+    font-family: var(--font-code);
 }
 
 p code,
 li code {
     padding: 0.1rem 0.3rem;
-    border-radius: 3px;
-    background-color: #eef2f5;
+    border-radius: var(--inline-code-radius);
+    background-color: var(--color-code-background);
 }
 
 /* Card/grid layouts */
@@ -159,38 +214,38 @@ li code {
 .architecture-comparison,
 .artifact-links {
     display: grid;
-    gap: 1.25rem;
-    margin-top: 1.25rem;
+    gap: var(--grid-gap);
+    margin-top: var(--grid-gap);
 }
 
 .portfolio-links {
     grid-template-columns:
-        repeat(auto-fit, minmax(220px, 1fr));
+        repeat(auto-fit, minmax(var(--portfolio-card-min-width), 1fr));
 }
 
 .enhancement-flow {
     grid-template-columns:
-        repeat(auto-fit, minmax(250px, 1fr));
+        repeat(auto-fit, minmax(var(--enhancement-card-min-width), 1fr));
 }
 
 .architecture-comparison {
     grid-template-columns:
-        repeat(auto-fit, minmax(300px, 1fr));
+        repeat(auto-fit, minmax(var(--architecture-card-min-width), 1fr));
 }
 
 .artifact-links {
     grid-template-columns:
-        repeat(auto-fit, minmax(280px, 1fr));
+        repeat(auto-fit, minmax(var(--artifact-card-min-width), 1fr));
 }
 
 .portfolio-links article,
 .enhancement-flow article,
 .architecture-comparison article,
 .artifact-links article {
-    padding: 1.4rem;
-    border: 1px solid #d9e0e6;
-    border-radius: 7px;
-    background-color: #fafbfc;
+    padding: var(--card-padding);
+    border: 1px solid var(--color-border);
+    border-radius: var(--card-radius);
+    background-color: var(--color-card-background);
 }
 
 .portfolio-links article h3,
@@ -204,14 +259,14 @@ li code {
 
 .artifact-note {
     padding: 1rem 1.25rem;
-    border-left: 4px solid #3f7cac;
-    background-color: #eef5fa;
+    border-left: var(--callout-accent-width) solid var(--color-accent);
+    background-color: var(--color-note-background);
 }
 
 .document-link {
     margin-top: 1.5rem;
     padding-top: 1rem;
-    border-top: 1px solid #d9e0e6;
+    border-top: 1px solid var(--color-border);
 }
 
 /* Links intended as actions */
@@ -241,10 +296,10 @@ li code {
 .video-container {
     position: relative;
     width: 100%;
-    padding-top: 56.25%;
+    padding-top: var(--video-aspect-padding);
     overflow: hidden;
-    border-radius: 8px;
-    background-color: #000;
+    border-radius: var(--video-radius);
+    background-color: var(--color-video-background);
 }
 
 .video-container iframe {
@@ -259,7 +314,7 @@ li code {
 
 .intro h3 {
     padding-top: 0.5rem;
-    border-bottom: 1px solid #e2e7eb;
+    border-bottom: 1px solid var(--color-subheading-border);
     padding-bottom: 0.35rem;
 }
 
@@ -269,8 +324,8 @@ footer {
     margin-top: 3rem;
     padding: 1.5rem;
     text-align: center;
-    color: #666;
-    background-color: #e6eaee;
+    color: var(--color-footer-text);
+    background-color: var(--color-footer-background);
 }
 
 /* Responsive adjustments */
@@ -281,7 +336,7 @@ footer {
     }
 
     header h1 {
-        font-size: 2rem;
+        font-size: var(--font-size-title-mobile);
     }
 
     nav {
@@ -295,11 +350,11 @@ footer {
 
     main {
         margin: 1rem auto;
-        padding: 0 0.75rem;
+        padding: 0 var(--content-gutter-mobile);
     }
 
     section {
-        padding: 1.25rem;
+        padding: var(--section-padding-mobile);
     }
 
     .architecture-comparison,
