@@ -20,6 +20,12 @@
     --color-footer-text: #666;
     --color-footer-background: #e6eaee;
 
+    /* Navigation states (generated navigation only) */
+    --color-nav-active: #32658e;
+    --color-secondary-nav-background: var(--color-primary);
+    --color-secondary-nav-active: var(--color-nav-active);
+    --color-nav-focus: var(--color-surface);
+
     /* Typography */
     --font-body: Arial, Helvetica, sans-serif;
     --font-code: Consolas, Monaco, "Courier New", monospace;
@@ -50,6 +56,9 @@
     --nav-accent-width: 3px;
     --callout-accent-width: 4px;
     --nav-transition-duration: 0.2s;
+    --secondary-nav-font-size: 0.9rem;
+    --secondary-nav-padding: 0.65rem 1rem;
+    --generated-nav-mobile-padding: 0.65rem 0.85rem;
     --video-aspect-padding: 56.25%;
 }
 
@@ -117,6 +126,34 @@ nav a:focus {
 nav a[aria-current="page"] {
     background-color: var(--color-accent);
     font-weight: bold;
+}
+
+/* Generated navigation: keep legacy navigation rules intact. */
+
+.primary-navigation a.active,
+.secondary-navigation a.active {
+    background-color: var(--color-nav-active);
+    font-weight: bold;
+}
+
+.secondary-navigation {
+    background-color: var(--color-secondary-nav-background);
+    border-bottom: 1px solid var(--color-accent);
+}
+
+.secondary-navigation a {
+    font-size: var(--secondary-nav-font-size);
+    padding: var(--secondary-nav-padding);
+}
+
+.secondary-navigation a.active {
+    background-color: var(--color-secondary-nav-active);
+}
+
+.primary-navigation a:focus-visible,
+.secondary-navigation a:focus-visible {
+    outline: 2px solid var(--color-nav-focus);
+    outline-offset: -3px;
 }
 
 /* Main layout */
@@ -348,6 +385,16 @@ footer {
         padding: 0.8rem 1rem;
     }
 
+    .primary-navigation,
+    .secondary-navigation {
+        flex-direction: row;
+    }
+
+    .primary-navigation a,
+    .secondary-navigation a {
+        padding: var(--generated-nav-mobile-padding);
+    }
+
     main {
         margin: 1rem auto;
         padding: 0 var(--content-gutter-mobile);
@@ -362,5 +409,13 @@ footer {
     .enhancement-flow,
     .portfolio-links {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Respect reduced-motion preferences on generated navigation. */
+@media (prefers-reduced-motion: reduce) {
+    .primary-navigation a,
+    .secondary-navigation a {
+        transition: none;
     }
 }
