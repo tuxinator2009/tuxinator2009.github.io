@@ -55,3 +55,33 @@ python3 -m unittest discover -s _tests -v
 The link checker validates local HTML href/src references and HTML anchors, including downloadable resources. Hidden and underscore-prefixed files and directories are excluded from public discovery. External URLs are skipped. CSS URLs, srcset, JavaScript-generated references, base URL overrides, and external availability are not checked. Exit codes are 0 for success, 1 for broken references, and 2 for operational errors.
 
 Review source and generated pages in a browser, including responsive layouts, before committing. Regression tests use temporary fixtures rather than modifying the real website.
+
+## Shared component reference
+
+The permanent developer reference at `_preview/components.html` demonstrates existing academic and portfolio components as well as the shared project presentation components. Serve the repository root locally and open `/_source/_preview/components.html`. The reference uses the real shared stylesheet, non-linking navigation specimens, illustrative content, and self-contained media placeholders. It does not require a build or external services.
+
+The builder and public link checker skip underscore-prefixed directories, including `_preview/`. Preview documents therefore do not require navigation markers or navigation metadata and are not generated as public pages. Verify their links and appearance manually.
+
+Change shared colors in the `:root` design tokens in `style.css` and reload the reference to evaluate the effects. Avoid project-specific color overrides in shared components.
+
+| Component | Markup and classes |
+| --- | --- |
+| Existing cards | article elements inside portfolio-links, enhancement-flow, architecture-comparison or artifact-links |
+| Existing callouts and actions | artifact-note, document-link |
+| Existing video | video-container with a titled iframe |
+| Project metrics | project-metrics containing project-metric elements with metric-value and metric-label spans |
+| Project profile | dl.project-profile with alternating dt and dd elements |
+| Figures | figure.project-figure containing an image, optional full-resolution link and figcaption |
+| Figure comparisons | figure-grid with figure-grid-two or figure-grid-three |
+| Highlighted source | pre.syntax-code containing code and token spans |
+| Wrapped source | Add syntax-wrap to the pre element |
+| Expandable evidence | details.supporting-detail with summary |
+| Timeline | ol.project-timeline with li, time, heading text and description |
+| Data tables | table.project-table inside div.table-container |
+| On-page contents | project-contents containing a list of anchor links |
+
+Use descriptive alternative text for images and preserve original aspect ratios. Link figures to original images when useful. Store technical diagrams as standalone SVG files with meaningful accessible descriptions. Use native HTML controls for expandable content. Give horizontally scrolling code blocks and table containers tabindex="0" so keyboard users can scroll them; label table containers as regions and use captions and scoped table headers.
+
+MML and XHTML use the same syntax classes: syntax-bracket, syntax-tag, syntax-attribute, syntax-operator and syntax-value. Escape source text before adding token spans, including literal ampersands in XHTML entities. Preserve the original source characters and whitespace; visual wrapping must not change copied source. The website builder does not perform highlighting. Prepare highlighted excerpts during authoring, with no runtime JavaScript dependency.
+
+Review the component reference at desktop and narrow viewport widths, including keyboard focus, expanded details, image scaling, long source lines, and table overflow. The reference is illustrative and does not establish project statistics.
