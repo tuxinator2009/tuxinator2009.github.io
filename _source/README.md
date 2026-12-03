@@ -6,15 +6,39 @@ Use root-relative URLs for shared resources and published content links. Preview
 
 ## Page conventions
 
-Each page starts with the exact `<!DOCTYPE html>` followed by an LF newline, has a head/title, and contains exactly one ordered pair of navigation comments:
+### Document structure
+
+Each page starts with the exact `<!DOCTYPE html>` followed by an LF newline, has a head/title, and uses `id="top"` on the opening body tag:
 
 ```html
-<!-- BEGIN NAVIGATION -->
-<nav class="primary-navigation" aria-label="Navigation placeholder"></nav>
-<!-- END NAVIGATION -->
+<body id="top">
 ```
 
-Placeholder navigation can contain real preview links. The builder replaces the entire region between the markers, not the surrounding document content.
+Each page also includes a Back to Top control immediately after the footer and before the closing body tag:
+
+```html
+<a href="#top" class="back-to-top" aria-label="Back to top" title="Back to top">↑</a>
+```
+
+The control provides convenient access to the beginning of the page regardless of scroll position or viewport dimensions. Its appearance and fixed positioning are managed by the shared stylesheet. The accessible label and tooltip should be retained because the visible control uses an arrow rather than descriptive text.
+
+### Navigation
+
+Each page contains exactly one ordered pair of navigation comments enclosed within a shared navigation container:
+
+```html
+<div class="nav-container">
+    <!-- BEGIN NAVIGATION -->
+    <nav class="primary-navigation" aria-label="Navigation placeholder"></nav>
+    <!-- END NAVIGATION -->
+</div>
+```
+
+The navigation container must remain outside the navigation comment markers so that it is preserved during generation. Placeholder navigation can contain real preview links, including both primary and secondary navigation bars where appropriate. The builder replaces the entire region between the markers, not the surrounding container or document content.
+
+The shared stylesheet applies responsive sticky positioning to the navigation container, keeping the primary and secondary navigation bars together when scrolling. Sticky positioning is enabled only when sufficient viewport width and height are available. On smaller viewports, navigation remains in the normal document flow to avoid obstructing content. Scroll padding accommodates the sticky navigation when following links to section anchors.
+
+### Navigation metadata
 
 Optional head metadata:
 
