@@ -1,494 +1,91 @@
 <!DOCTYPE html>
+<!-- portfolio-builder:v1 source=_source/index.html -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta
-        name="description"
-        content="Justin M. Davis Computer Science ePortfolio for the CS 499 Capstone at Southern New Hampshire University."
-    >
-    <title>Justin M. Davis | Computer Science ePortfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Professional portfolio of Justin M. Davis, computer science graduate and independent software developer.">
+    <title>Justin M. Davis | Professional Portfolio</title>
+    <meta name="nav-title" content="Home">
+    <meta name="nav-order" content="10">
+    <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
     <header>
         <h1>Justin M. Davis</h1>
-        <p>Computer Science ePortfolio</p>
+        <p>Computer Science &amp; Software Development Portfolio</p>
     </header>
 
-    <nav aria-label="Main navigation">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="/academic/code-review.html">Code Review</a>
-        <a href="/academic/software-engineering.html">Software Engineering</a>
-        <a href="/academic/algorithms.html">Algorithms &amp; Data Structures</a>
-        <a href="/academic/databases.html">Databases</a>
-    </nav>
+    <!-- BEGIN NAVIGATION -->
+<nav class="primary-navigation" aria-label="Primary navigation">
+    <a href="/index.html" class="active" aria-current="page">Home</a>
+    <a href="/academic.html">Academic Portfolio</a>
+    <a href="/projects.html">Software Projects</a>
+    <a href="/embedded.html">Embedded Development</a>
+    <a href="/achievements.html">Achievements</a>
+</nav>
+<!-- END NAVIGATION -->
 
     <main>
-        <section class="intro">
-            <h2>Professional Self-Assessment</h2>
-
-            <p>
-                This ePortfolio represents the culmination of my Bachelor of
-                Science in Computer Science program at Southern New Hampshire
-                University. It demonstrates the development of my skills in
-                software engineering and design, algorithms and data structures,
-                database development, security, technical communication, and
-                the design of computing solutions that address practical
-                problems.
-            </p>
-
-            <p>
-                Throughout the Computer Science program, I expanded my
-                understanding of software development beyond implementing
-                individual features. My coursework strengthened my ability to
-                evaluate how the components of a system interact, identify
-                trade-offs among possible solutions, design maintainable
-                architectures, work with persistent data, evaluate algorithms,
-                test software, and consider security throughout the development
-                process. The program also reinforced the importance of
-                communicating technical decisions clearly so that software can
-                be understood, evaluated, and maintained by people other than
-                its original developer.
-            </p>
-
-            <p>
-                The capstone project brought these areas together by requiring
-                me to revisit an existing full-stack application, critically
-                evaluate its design, and progressively improve it. Rather than
-                treating software engineering, algorithms, databases, and
-                security as isolated topics, the enhancement process
-                demonstrated how decisions in one area affect the others.
-                Changes to application architecture created clearer boundaries
-                for later algorithmic and database functionality, while new
-                functionality introduced additional requirements for
-                validation, testing, authorization, and data protection.
-            </p>
-
-            <h3>Growth Throughout the Computer Science Program</h3>
-
-            <p>
-                My development as a computer science professional has also been
-                shaped by experience that predates and extends beyond the
-                projects represented in this portfolio. I entered the program
-                with many years of programming experience, particularly with
-                C and C++, but much of that experience had been developed
-                independently. The Computer Science program gave me an
-                opportunity to place that practical experience within a broader
-                foundation of software engineering principles, development
-                methodologies, algorithms, databases, security, testing, and
-                system design. As a result, I leave the program not simply with
-                additional programming languages or technologies, but with a
-                stronger framework for evaluating why a particular solution is
-                appropriate for a problem.
-            </p>
-
-            <p>
-                One of my strongest skills is breaking complex problems into
-                smaller, understandable components. Throughout the program, I
-                applied this approach across projects involving object-oriented
-                programming, full-stack development, databases, graphics,
-                software testing, and secure coding. Rather than beginning with
-                a particular language or implementation, I tend to first
-                identify the relationships among the components of a problem,
-                determine the responsibilities each component should have, and
-                then select the tools needed to implement the solution. This
-                approach has become increasingly important as my projects have
-                grown from individual programs into systems containing multiple
-                interacting layers.
-            </p>
-
-            <h3>Collaboration and Communication</h3>
-
-            <p>
-                The program also strengthened my understanding of collaboration
-                as more than multiple developers writing code for the same
-                project. Effective collaboration requires software and
-                documentation that allow other people to understand the
-                reasoning behind technical decisions. Coursework involving
-                software development lifecycles, requirements, design
-                documentation, testing, and project evaluation reinforced the
-                importance of communicating both what a system does and why it
-                was designed in a particular way.
-            </p>
-
-            <p>
-                Communicating with stakeholders similarly requires adapting
-                technical information to the needs of the audience. A developer
-                may need implementation details, while a customer or project
-                stakeholder is more interested in functionality, constraints,
-                risks, and value. Written project documentation, design
-                explanations, presentations, and the code review completed for
-                this capstone required me to communicate technical decisions at
-                different levels of abstraction. These experiences strengthened
-                my ability to explain a computing solution without assuming
-                that every audience shares the same technical background.
-            </p>
-
-            <h3>Algorithms and Data Structures</h3>
-
-            <p>
-                My work with algorithms and data structures reinforced the idea
-                that producing the correct result is only one part of designing
-                a computing solution. The organization of data and the
-                algorithms used to process it affect performance,
-                maintainability, scalability, and the kinds of functionality
-                that can reasonably be provided. Throughout the program, I
-                worked with common data structures and algorithmic techniques
-                while learning to evaluate their trade-offs rather than simply
-                selecting a solution because it works.
-            </p>
-
-            <p>
-                The algorithms enhancement represented in this portfolio
-                applies that reasoning to a practical full-stack application.
-                The original Travlr Getaways application retrieved an entire
-                collection of trips without providing meaningful mechanisms for
-                narrowing or ordering the results. I enhanced that behavior
-                with search, filtering, sorting, and relevance ranking. The
-                implementation required deciding which operations belonged in
-                database queries and which were better performed through
-                application-level processing. Automated tests were also added
-                to verify price conversion, trip-duration parsing, filtering,
-                ranking, and sorting behavior. This demonstrates not only the
-                implementation of algorithms but the evaluation of where those
-                algorithms belong within a larger system.
-            </p>
-
-            <h3>Software Engineering and Databases</h3>
-
-            <p>
-                Software engineering coursework expanded my focus from
-                individual functions and classes to the architecture of entire
-                applications. Maintainability becomes increasingly important
-                as software grows, and clear separation of responsibilities
-                makes systems easier to understand, test, modify, and secure.
-                I have applied these principles both in coursework and in
-                larger independent software projects developed outside the
-                classroom.
-            </p>
-
-            <p>
-                Outside the program, I have also applied these skills to embedded
-                systems and game-development projects involving constrained hardware,
-                performance optimization, graphics, storage, and networked systems.
-                These experiences reinforced the same problem-solving approach used
-                throughout my coursework: understand the constraints first, decompose
-                the problem, and select an implementation appropriate to the system.
-            </p>
-
-            <p>
-                Database development added another dimension to that systems
-                perspective. Persistent data is not simply information that an
-                application stores; its structure determines what the
-                application can efficiently retrieve, validate, relate, and
-                protect. My coursework provided experience with both relational
-                and document-oriented approaches, including SQL and MongoDB.
-                Through these projects, I developed a stronger understanding of
-                schema design, validation, querying, indexing, relationships,
-                and the interaction between the persistence layer and the rest
-                of an application.
-            </p>
-
-            <p>
-                The database enhancement in this portfolio demonstrates that
-                progression by extending Travlr Getaways beyond a simple trip
-                catalog. The enhanced application introduces booking data and
-                relationships among users, trips, and reservations. It also
-                incorporates validation, calculated booking totals, access
-                control, and administrative capabilities. This transformed the
-                database from passive storage for displayed content into an
-                active part of the application's business model.
-            </p>
-
-            <h3>Security Mindset</h3>
-
-            <p>
-                Security has become an increasingly important part of how I
-                evaluate software. The program reinforced that security should
-                not be treated as a feature added after an application is
-                complete. Every boundary where data enters a system, crosses
-                between components, or is retrieved by a user creates questions
-                about trust, validation, authentication, authorization, and
-                potential misuse.
-            </p>
-
-            <p>
-                This perspective influenced several of the capstone
-                enhancements. Authentication middleware was reorganized so
-                protected operations continue only after successful JWT
-                verification, Angular route guards provide an additional
-                client-side boundary for administrative functionality, and
-                application errors are handled without unnecessarily exposing
-                implementation details. The booking enhancement extends this
-                principle from authentication to authorization: possessing a
-                valid account does not automatically mean a user should be
-                permitted to access another user's reservation. Ownership
-                checks therefore protect resources according to the identity
-                and privileges of the authenticated user.
-            </p>
-
-            <h3>Professional Direction</h3>
-
-            <p>
-                Completing the Computer Science program has also helped clarify
-                my professional values. I value systems that are understandable,
-                maintainable, and designed deliberately rather than solutions
-                built around a particular technology simply because that
-                technology is available. I am most comfortable working from the
-                structure of a problem outward: understanding requirements,
-                identifying relationships and constraints, evaluating possible
-                approaches, and then implementing the solution with appropriate
-                tools.
-            </p>
-
-            <p>
-                The program has therefore strengthened both my technical
-                capabilities and my ability to continue learning independently.
-                Technologies, frameworks, and programming languages will
-                continue to change, but the underlying ability to analyze a
-                problem, understand unfamiliar systems, evaluate trade-offs,
-                communicate decisions, and learn the tools required for a
-                solution is transferable. Completing this degree provides a
-                formal foundation beneath the programming experience I brought
-                into the program and gives me a broader range of skills that I
-                can apply to future software projects and professional
-                opportunities.
-            </p>
-
-            <h3>Portfolio Overview</h3>
-
-            <p>
-                The artifacts that follow demonstrate these abilities through
-                the progressive enhancement of the Travlr Getaways full-stack
-                web application. I intentionally used the same artifact across
-                all three enhancement categories because doing so demonstrates
-                how software engineering, algorithms, databases, and security
-                interact within a single system rather than presenting them as
-                unrelated technical exercises.
-            </p>
-
-            <p>
-                The <strong>Software Engineering and Design</strong>
-                enhancement reorganizes the application around clearer
-                architectural responsibilities, including controllers,
-                services, repositories, authentication middleware, consistent
-                error handling, and client-side route protection. The
-                <strong>Algorithms and Data Structures</strong> enhancement
-                introduces search, filtering, sorting, and ranking behavior,
-                supported by automated tests. The
-                <strong>Databases</strong> enhancement expands the application's
-                data model through reservations and relationships among users
-                and trips while adding validation, authorization, and
-                application functionality built around that persistent data.
-            </p>
-
-            <p>
-                Together with the code review, these artifacts show the
-                progression from evaluating an existing software system to
-                identifying weaknesses, proposing improvements, implementing
-                those improvements, testing their behavior, and reflecting on
-                the resulting design. Collectively, the portfolio demonstrates
-                my ability to approach computing problems as interconnected
-                systems and represents the culmination of the knowledge and
-                skills I developed throughout the Bachelor of Science in
-                Computer Science program.
-            </p>
-            <p class="document-link">
-                <a href="documents/Professional_Self_Assessment.docx">
-                    Download Professional Self-Assessment (.docx)
-                </a>
-            </p>
-            
+        <section>
+            <h2>Professional Introduction</h2>
+            <p>I am a computer science graduate and independent software developer with more than 15 years of experience exploring, designing, and developing software across desktop applications, game development, and embedded systems. My technical background centers on C and C++, Qt, and Linux, complemented by formal study in software engineering, algorithms, databases, and security.</p>
+            <p>I enjoy solving practical problems through thoughtful architecture, iterative development, and careful evaluation of the resulting software. I am seeking opportunities to contribute to a collaborative technical environment while continuing to expand my skills.</p>
         </section>
 
         <section>
-            <h2>Capstone Artifact</h2>
-
-            <p>
-                The primary artifact featured throughout this portfolio is
-                <strong>Travlr Getaways</strong>, a full-stack web application
-                originally created for CS 465: Full Stack Development. The
-                application combines an Express and Node.js backend, MongoDB
-                persistence through Mongoose, a customer-facing website, an
-                Angular administrative interface, RESTful API communication,
-                and JSON Web Token authentication.
-            </p>
-
-            <p>
-                I selected a single multifaceted artifact for all three
-                enhancement categories so that the portfolio could demonstrate
-                the progressive evolution of one software system. The original
-                application provides a common baseline, while each enhancement
-                addresses a different area of computer science and builds upon
-                the improvements made during the previous stage.
-            </p>
-
-            <div class="enhancement-flow">
-                <article>
-                    <h3>1. Software Engineering &amp; Design</h3>
-                    <p>
-                        The first enhancement restructures the application
-                        around clearer architectural boundaries and improves
-                        authentication, validation, error handling, defensive
-                        programming, and maintainability.
-                    </p>
-                    <p>
-                        <a href="/academic/software-engineering.html">
-                            View Software Engineering Enhancement
-                        </a>
-                    </p>
-                </article>
-
-                <article>
-                    <h3>2. Algorithms &amp; Data Structures</h3>
-                    <p>
-                        The second enhancement expands trip discovery through
-                        search, filtering, relevance ranking, sorting, data
-                        processing, validation, and automated testing while
-                        considering the trade-offs involved in where data
-                        processing should occur.
-                    </p>
-                    <p>
-                        <a href="/academic/algorithms.html">
-                            View Algorithms &amp; Data Structures Enhancement
-                        </a>
-                    </p>
-                </article>
-
-                <article>
-                    <h3>3. Databases</h3>
-                    <p>
-                        The final enhancement extends the application with a
-                        reservation system incorporating MongoDB relationships,
-                        schema validation, historical booking data, indexing,
-                        aggregation reporting, ownership authorization, and
-                        role-based access control.
-                    </p>
-                    <p>
-                        <a href="/academic/databases.html">
-                            View Database Enhancement
-                        </a>
-                    </p>
-                </article>
-            </div>
-        </section>
-
-        <section>
-            <h2>Code Review</h2>
-
-            <p>
-                Before beginning the enhancements, I performed an informal code
-                review of the original Travlr Getaways application. The review
-                examines the existing software, identifies limitations and
-                potential vulnerabilities, and establishes the enhancement plan
-                followed throughout the capstone.
-            </p>
-
-            <p>
-                <a href="/academic/code-review.html">View the Code Review</a>
-            </p>
-        </section>
-
-        <section>
-            <h2>Computer Science Program Outcomes</h2>
-
-            <p>
-                The artifacts, enhancements, narratives, code review, and
-                professional self-assessment presented in this portfolio work
-                together to demonstrate achievement of the five Computer
-                Science program outcomes.
-            </p>
-
-            <ol class="outcomes">
-                <li>
-                    Employ strategies for building collaborative environments
-                    that enable diverse audiences to support organizational
-                    decision making in the field of computer science.
-                </li>
-
-                <li>
-                    Design, develop, and deliver professional-quality oral,
-                    written, and visual communications that are coherent,
-                    technically sound, and appropriately adapted to specific
-                    audiences and contexts.
-                </li>
-
-                <li>
-                    Design and evaluate computing solutions that solve a given
-                    problem using algorithmic principles and computer science
-                    practices and standards appropriate to its solution while
-                    managing the trade-offs involved in design choices.
-                </li>
-
-                <li>
-                    Demonstrate an ability to use well-founded and innovative
-                    techniques, skills, and tools in computing practices for
-                    the purpose of implementing computer solutions that deliver
-                    value and accomplish industry-specific goals.
-                </li>
-
-                <li>
-                    Develop a security mindset that anticipates adversarial
-                    exploits in software architecture and designs to expose
-                    potential vulnerabilities, mitigate design flaws, and
-                    ensure privacy and enhanced security of data and resources.
-                </li>
-            </ol>
-        </section>
-
-        <section>
-            <h2>Explore the ePortfolio</h2>
-
+            <h2>Technical Focus</h2>
             <div class="portfolio-links">
                 <article>
-                    <h3>Code Review</h3>
-                    <p>
-                        Review of the original artifact and the enhancement
-                        strategy developed for the capstone.
-                    </p>
-                    <a href="/academic/code-review.html">View Code Review</a>
-                </article>
-
-                <article>
                     <h3>Software Engineering</h3>
-                    <p>
-                        Architectural refactoring, maintainability, defensive
-                        programming, authentication, and application security.
-                    </p>
-                    <a href="/academic/software-engineering.html">
-                        View Enhancement
-                    </a>
+                    <p>C and C++, Qt desktop applications, modular architecture, debugging, and maintainability.</p>
                 </article>
-
                 <article>
-                    <h3>Algorithms &amp; Data Structures</h3>
-                    <p>
-                        Search, filtering, ranking, sorting, data processing,
-                        design trade-offs, and automated testing.
-                    </p>
-                    <a href="/academic/algorithms.html">View Enhancement</a>
+                    <h3>Embedded Systems</h3>
+                    <p>Resource-constrained development, hardware and software integration, and performance-conscious design.</p>
                 </article>
-
                 <article>
-                    <h3>Databases</h3>
-                    <p>
-                        Reservation modeling, relationships, indexing,
-                        aggregation, authorization, and data integrity.
-                    </p>
-                    <a href="/academic/databases.html">View Enhancement</a>
+                    <h3>Computer Science</h3>
+                    <p>Algorithms, data structures, databases, security, and systematic software verification.</p>
                 </article>
             </div>
+        </section>
+
+        <section>
+            <h2>Explore My Portfolio</h2>
+            <div class="portfolio-links">
+                <article>
+                    <h3>Academic Portfolio</h3>
+                    <p>My computer science capstone, professional self-assessment, technical enhancements, and supporting artifacts.</p>
+                    <a href="/academic.html">Explore Academic Portfolio</a>
+                </article>
+                <article>
+                    <h3>Software Projects</h3>
+                    <p>Independent desktop software, game development, and software engineering projects.</p>
+                    <a href="/projects.html">Explore Software Projects</a>
+                </article>
+                <article>
+                    <h3>Embedded Development</h3>
+                    <p>Projects involving constrained hardware, embedded programming, and hardware integration.</p>
+                    <a href="/embedded.html">Explore Embedded Development</a>
+                </article>
+                <article>
+                    <h3>Achievements</h3>
+                    <p>Education, independent publishing, and other professional and creative accomplishments.</p>
+                    <a href="/achievements.html">Explore Achievements</a>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2>Development Approach</h2>
+            <p>I value maintainable solutions, clear technical documentation, version control, and testing. I approach new technologies as opportunities to learn, evaluate trade-offs, and develop solutions that are appropriate to the problem rather than simply adopting the newest available tool.</p>
         </section>
     </main>
 
     <footer>
-        <p>
-            &copy; 2026 Justin M. Davis |
-            CS 499 Computer Science Capstone |
-            Southern New Hampshire University
-        </p>
+        <p>© 2026 Justin M. Davis</p>
     </footer>
 </body>
 </html>
