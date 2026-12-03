@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Component Reference</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <h1>Justin M. Davis</h1>
+        <p>Computer Science &amp; Software Development Portfolio</p>
+    </header>
+    <!-- Anchors without href are non-linking specimens of actual navigation styles. -->
+    <nav class="primary-navigation" aria-label="Primary navigation specimen">
+        <a>Home</a>
+        <a class="active">Academic Portfolio</a>
+    </nav>
+    <nav class="secondary-navigation" aria-label="Secondary navigation specimen">
+        <a>Professional Self-Assessment</a>
+        <a class="active" aria-current="page">Capstone Overview</a>
+    </nav>
+    <main>
+        <section>
+            <h2>Component Reference</h2>
+            <p>Permanent local design reference. Examples are illustrative, not portfolio claims. Navigation specimens do not navigate.</p>
+            <div class="project-contents">
+                <h3>On this page</h3>
+                <ul><li><a href="#typography">Typography</a></li><li><a href="#cards">Cards</a></li><li><a href="#media">Media</a></li><li><a href="#metrics">Metrics</a></li><li><a href="#source">Source</a></li><li><a href="#details">Details</a></li><li><a href="#timeline">Timeline</a></li><li><a href="#tables">Tables</a></li></ul>
+            </div>
+        </section>
+        <section id="typography" class="intro">
+            <h2>Typography and existing elements</h2>
+            <h3>Intro subsection heading</h3>
+            <p>Ordinary paragraph text with <strong>bold</strong>, <em>italic</em>, <a href="#cards">a text link</a>, and <code>inline code</code>.</p>
+            <ul><li>Unordered list item</li><li>Another item</li></ul>
+            <ol><li>Ordered list item</li><li>Another item</li></ol>
+            <ul class="outcomes"><li>Outcome with additional spacing.</li><li>Another outcome.</li></ul>
+            <pre tabindex="0"><code>int main() {
+    return 0;
+}</code></pre>
+            <p class="artifact-note">Callout note with a <a href="#source">supporting reference</a>.</p>
+            <div class="document-link"><a href="#media">Document link example</a></div>
+            <h3>Legacy navigation specimen</h3>
+            <nav aria-label="Legacy navigation specimen"><a>Overview</a><a aria-current="page">Selected page</a></nav>
+        </section>
+        <section id="cards">
+            <h2>Existing card layouts</h2>
+            <h3>portfolio-links</h3><div class="portfolio-links"><article><h3>First example</h3><p>Representative content for the portfolio-links layout.</p><a href="#typography">Example action</a></article><article><h3>Second example</h3><p>Representative content for the portfolio-links layout.</p><a href="#typography">Example action</a></article></div>
+            <h3>enhancement-flow</h3><div class="enhancement-flow"><article><h3>First example</h3><p>Representative content for the enhancement-flow layout.</p><a href="#typography">Example action</a></article><article><h3>Second example</h3><p>Representative content for the enhancement-flow layout.</p><a href="#typography">Example action</a></article></div>
+            <h3>architecture-comparison</h3><div class="architecture-comparison"><article><h3>First example</h3><p>Representative content for the architecture-comparison layout.</p><a href="#typography">Example action</a></article><article><h3>Second example</h3><p>Representative content for the architecture-comparison layout.</p><a href="#typography">Example action</a></article></div>
+            <h3>artifact-links</h3><div class="artifact-links"><article><h3>First example</h3><p>Representative content for the artifact-links layout.</p><a href="#typography">Example action</a></article><article><h3>Second example</h3><p>Representative content for the artifact-links layout.</p><a href="#typography">Example action</a></article></div>
+        </section>
+        <section id="media">
+            <h2>Media and figures</h2>
+            <h3>Video container</h3>
+            <div class="video-container"><iframe title="Local video layout specimen" srcdoc="&lt;body style='background:#000;color:white;font-family:sans-serif;text-align:center'&gt;&lt;p&gt;Video placeholder (no external request)&lt;/p&gt;&lt;/body&gt;"></iframe></div>
+            <h3>Standalone figure</h3>
+            <figure class="project-figure"><a href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20420%22%3E%3Crect%20width%3D%22900%22%20height%3D%22420%22%20fill%3D%22%23e6eaee%22%2F%3E%3Crect%20width%3D%22900%22%20height%3D%2236%22%20fill%3D%22%2334495e%22%2F%3E%3Ctext%20x%3D%22450%22%20y%3D%22210%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20fill%3D%22%23263547%22%3ELandscape%20specimen%3C%2Ftext%3E%3C%2Fsvg%3E"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20420%22%3E%3Crect%20width%3D%22900%22%20height%3D%22420%22%20fill%3D%22%23e6eaee%22%2F%3E%3Crect%20width%3D%22900%22%20height%3D%2236%22%20fill%3D%22%2334495e%22%2F%3E%3Ctext%20x%3D%22450%22%20y%3D%22210%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20fill%3D%22%23263547%22%3ELandscape%20specimen%3C%2Ftext%3E%3C%2Fsvg%3E" width="900" height="420" alt="Landscape specimen" loading="lazy"></a><figcaption>Landscape specimen. Select the image to inspect the original.</figcaption></figure>
+            <h3>Two-column comparison</h3>
+            <div class="figure-grid figure-grid-two"><figure class="project-figure"><a href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20360%22%3E%3Crect%20width%3D%22640%22%20height%3D%22360%22%20fill%3D%22%23e6eaee%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%2236%22%20fill%3D%22%2334495e%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22180%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20fill%3D%22%23263547%22%3ELandscape%3C%2Ftext%3E%3C%2Fsvg%3E"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20360%22%3E%3Crect%20width%3D%22640%22%20height%3D%22360%22%20fill%3D%22%23e6eaee%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%2236%22%20fill%3D%22%2334495e%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22180%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20fill%3D%22%23263547%22%3ELandscape%3C%2Ftext%3E%3C%2Fsvg%3E" width="640" height="360" alt="Landscape" loading="lazy"></a><figcaption>Landscape. Select the image to inspect the original.</figcaption></figure><figure class="project-figure"><a href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20480%22%3E%3Crect%20width%3D%22360%22%20height%3D%22480%22%20fill%3D%22%23e6eaee%22%2F%3E%3Crect%20width%3D%22360%22%20height%3D%2236%22%20fill%3D%22%2334495e%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22240%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20fill%3D%22%23263547%22%3EPortrait%3C%2Ftext%3E%3C%2Fsvg%3E"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20480%22%3E%3Crect%20width%3D%22360%22%20height%3D%22480%22%20fill%3D%22%23e6eaee%22%2F%3E%3Crect%20width%3D%22360%22%20height%3D%2236%22%20fill%3D%22%2334495e%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22240%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20fill%3D%22%23263547%22%3EPortrait%3C%2Ftext%3E%3C%2Fsvg%3E" width="360" height="480" alt="Portrait" loading="lazy"></a><figcaption>Portrait. Select the image to inspect the original.</figcaption></figure></div>
+            <h3>Three-column comparison</h3>
+            <div class="figure-grid figure-grid-three"><figure class="project-figure"><a href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20480%22%3E%3Crect%20width%3D%22360%22%20height%3D%22480%22%20fill%3D%22%23e6eaee%22%2F%3E%3Crect%20width%3D%22360%22%20height%3D%2236%22%20fill%3D%22%2334495e%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22240%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20fill%3D%22%23263547%22%3EPrint%3C%2Ftext%3E%3C%2Fsvg%3E"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20480%22%3E%3Crect%20width%3D%22360%22%20height%3D%22480%22%20fill%3D%22%23e6eaee%22%2F%3E%3Crect%20width%3D%22360%22%20height%3D%2236%22%20fill%3D%22%2334495e%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22240%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20fill%3D%22%23263547%22%3EPrint%3C%2Ftext%3E%3C%2Fsvg%3E" width="360" height="480" alt="Print" loading="lazy"></a><figcaption>Print. Select the image to inspect the original.</figcaption></figure><figure class="project-figure"><a href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20520%22%3E%3Crect%20width%3D%22360%22%20height%3D%22520%22%20fill%3D%22%23e6eaee%22%2F%3E%3Crect%20width%3D%22360%22%20height%3D%2236%22%20fill%3D%22%2334495e%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22260%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20fill%3D%22%23263547%22%3EManuscript%3C%2Ftext%3E%3C%2Fsvg%3E"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20520%22%3E%3Crect%20width%3D%22360%22%20height%3D%22520%22%20fill%3D%22%23e6eaee%22%2F%3E%3Crect%20width%3D%22360%22%20height%3D%2236%22%20fill%3D%22%2334495e%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22260%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20fill%3D%22%23263547%22%3EManuscript%3C%2Ftext%3E%3C%2Fsvg%3E" width="360" height="520" alt="Manuscript" loading="lazy"></a><figcaption>Manuscript. Select the image to inspect the original.</figcaption></figure><figure class="project-figure"><a href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20480%22%3E%3Crect%20width%3D%22320%22%20height%3D%22480%22%20fill%3D%22%23e6eaee%22%2F%3E%3Crect%20width%3D%22320%22%20height%3D%2236%22%20fill%3D%22%2334495e%22%2F%3E%3Ctext%20x%3D%22160%22%20y%3D%22240%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20fill%3D%22%23263547%22%3EEbook%3C%2Ftext%3E%3C%2Fsvg%3E"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20480%22%3E%3Crect%20width%3D%22320%22%20height%3D%22480%22%20fill%3D%22%23e6eaee%22%2F%3E%3Crect%20width%3D%22320%22%20height%3D%2236%22%20fill%3D%22%2334495e%22%2F%3E%3Ctext%20x%3D%22160%22%20y%3D%22240%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20fill%3D%22%23263547%22%3EEbook%3C%2Ftext%3E%3C%2Fsvg%3E" width="320" height="480" alt="Ebook" loading="lazy"></a><figcaption>Ebook. Select the image to inspect the original.</figcaption></figure></div>
+        </section>
+        <section id="metrics">
+            <h2>Metrics and project profile</h2>
+            <div class="project-metrics">
+                <div class="project-metric"><span class="metric-value">12,345</span><span class="metric-label">Source lines</span></div>
+                <div class="project-metric"><span class="metric-value">42</span><span class="metric-label">Source files</span></div>
+                <div class="project-metric"><span class="metric-value">3</span><span class="metric-label">Publication formats</span></div>
+            </div>
+            <dl class="project-profile"><dt>Language</dt><dd>C++</dd><dt>Framework</dt><dd>Qt</dd><dt>Development status</dt><dd>Production use with ongoing development and a longer description to demonstrate wrapping.</dd></dl>
+        </section>
+        <section id="source">
+            <h2>Shared syntax highlighting</h2>
+            <h3>MML with wrapping</h3>
+            <pre class="syntax-code syntax-wrap" tabindex="0"><code><span class="syntax-bracket">&lt;</span><span class="syntax-tag">spacer</span> <span class="syntax-attribute">height</span><span class="syntax-operator">=</span><span class="syntax-value">"30px"</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;</span><span class="syntax-tag">document</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;</span><span class="syntax-tag">b</span><span class="syntax-bracket">&gt;</span>Date:<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">b</span><span class="syntax-bracket">&gt;</span> <span class="syntax-bracket">&lt;</span><span class="syntax-tag">handwriting</span><span class="syntax-bracket">&gt;</span>10/09<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">handwriting</span><span class="syntax-bracket">&gt;</span>
+This is representative manuscript prose, with a deliberately long line to demonstrate visual wrapping without modifying the underlying source text.
+<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">document</span><span class="syntax-bracket">&gt;</span></code></pre>
+            <h3>XHTML with horizontal scrolling</h3>
+            <pre class="syntax-code" tabindex="0"><code><span class="syntax-bracket">&lt;</span><span class="syntax-tag">blockquote</span> <span class="syntax-attribute">class</span><span class="syntax-operator">=</span><span class="syntax-value">"document"</span><span class="syntax-bracket">&gt;</span><span class="syntax-bracket">&lt;</span><span class="syntax-tag">b</span><span class="syntax-bracket">&gt;</span>Date:<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">b</span><span class="syntax-bracket">&gt;</span> <span class="syntax-bracket">&lt;</span><span class="syntax-tag">span</span> <span class="syntax-attribute">class</span><span class="syntax-operator">=</span><span class="syntax-value">"handwriting"</span><span class="syntax-bracket">&gt;</span>10/09<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">span</span><span class="syntax-bracket">&gt;</span><span class="syntax-bracket">&lt;/</span><span class="syntax-tag">blockquote</span><span class="syntax-bracket">&gt;</span></code></pre>
+        </section>
+        <section id="details">
+            <h2>Expandable supporting material</h2>
+            <details class="supporting-detail"><summary>Collapsed example</summary><p>Supporting explanation.</p><pre class="syntax-code syntax-wrap" tabindex="0"><code><span class="syntax-bracket">&lt;</span><span class="syntax-tag">spacer</span> <span class="syntax-attribute">height</span><span class="syntax-operator">=</span><span class="syntax-value">"30px"</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;</span><span class="syntax-tag">document</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;</span><span class="syntax-tag">b</span><span class="syntax-bracket">&gt;</span>Date:<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">b</span><span class="syntax-bracket">&gt;</span> <span class="syntax-bracket">&lt;</span><span class="syntax-tag">handwriting</span><span class="syntax-bracket">&gt;</span>10/09<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">handwriting</span><span class="syntax-bracket">&gt;</span>
+This is representative manuscript prose, with a deliberately long line to demonstrate visual wrapping without modifying the underlying source text.
+<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">document</span><span class="syntax-bracket">&gt;</span></code></pre></details>
+            <details class="supporting-detail" open><summary>Expanded example</summary><p>Visible supporting material with a <a href="#source">reference link</a>.</p></details>
+        </section>
+        <section id="timeline">
+            <h2>Development timeline</h2>
+            <ol class="project-timeline"><li><time datetime="2026-01-01">January 2026</time><strong>Prototype</strong><p>Initial implementation.</p></li><li><time datetime="2026-05-01">May 2026</time><strong>Production adoption</strong><p>Validation and deployment.</p></li></ol>
+        </section>
+        <section id="tables">
+            <h2>Responsive data table</h2>
+            <div class="table-container" tabindex="0" role="region" aria-label="Example metrics table">
+                <table class="project-table"><caption>Illustrative measurements</caption><thead><tr><th scope="col">Component</th><th scope="col">Source files</th><th scope="col">Source lines</th><th scope="col">Validation approach</th></tr></thead><tbody><tr><th scope="row">Core</th><td>20</td><td>6,000</td><td>Standalone prototype and regression testing</td></tr><tr><th scope="row">Interface</th><td>22</td><td>6,345</td><td>Interactive desktop and responsive layout review</td></tr></tbody></table>
+            </div>
+        </section>
+    </main>
+    <footer><p>© 2026 Justin M. Davis | Local component reference</p></footer>
+</body>
+</html>
