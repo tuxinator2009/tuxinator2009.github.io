@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<!-- portfolio-builder:v1 source=_source/projects/qtale.html -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="QTale: an independent C++ and Qt manuscript development and publication application. Architecture, engineering challenges, and production results.">
+    <title>QTale | Justin M. Davis</title>
+    <meta name="nav-title" content="QTale">
+    <meta name="nav-order" content="10">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header><h1>Justin M. Davis</h1><p>Computer Science &amp; Software Development Portfolio</p></header>
+    <!-- BEGIN NAVIGATION -->
+<nav class="primary-navigation" aria-label="Primary navigation">
+    <a href="/index.html">Home</a>
+    <a href="/academic.html">Academic Portfolio</a>
+    <a href="/projects.html" class="active">Software Projects</a>
+    <a href="/embedded.html">Embedded Development</a>
+    <a href="/achievements.html">Achievements</a>
+</nav>
+<nav class="secondary-navigation" aria-label="Section navigation">
+    <a href="/projects.html">Software Projects</a>
+    <a href="/projects/qtale.html" class="active" aria-current="page">QTale</a>
+</nav>
+<!-- END NAVIGATION -->
+    <main>
+<section id="overview"><h2>Project Overview</h2>
+<p><strong>QTale</strong> is an independently developed C++ and Qt desktop application supporting creative writing, manuscript organization, cartography, editorial review, and publication preparation. It is my primary writing environment and has generated commercially published and private print editions.</p>
+<div class="project-metrics"><div class="project-metric"><span class="metric-value">19,329</span><span class="metric-label">Non-comment, nonblank C++ source/header lines across the codebase</span></div><div class="project-metric"><span class="metric-value">666,836</span><span class="metric-label">Words managed in production projects</span></div><div class="project-metric"><span class="metric-value">4</span><span class="metric-label">Titles with QTale-generated physical interiors</span></div></div>
+<nav class="project-contents" aria-label="On this page"><h3>On this page</h3><ul><li><a href="#overview">Project Overview</a></li><li><a href="#profile">Project Profile</a></li><li><a href="#architecture">Architecture and Design</a></li><li><a href="#features">Key Features</a></li><li><a href="#challenges">Engineering Challenges</a></li><li><a href="#results">Results and Accomplishments</a></li><li><a href="#skills">Technical Skills Demonstrated</a></li><li><a href="#materials">Supporting Materials</a></li></ul></nav>
+<figure class="project-figure">
+    <a href="/images/projects/qtale/editor-overview.png"><img src="/images/projects/qtale/editor-overview.png" alt="QTale manuscript editor with project tree and chapter scene documents" loading="lazy"></a>
+    <figcaption>Chapter-level editing presents independently stored scenes in a unified writing interface.</figcaption>
+</figure>
+<h3>Origins and motivation</h3>
+<p>As my writing progressed from short stories to novels and interconnected series, I evaluated World Anvil, yWriter, Obsidian, and Scrivener. Scrivener initially suited my needs best, but my publication workflow required repeated formatting adjustments. Preserving emphasis and specialized passages across output formats was difficult. In my setup, first-paragraph indentation could be removed at scene boundaries even when scenes were compiled together, and drop caps were not available in the workflow I used.</p>
+<p>I refined my requirements through actual manuscript preparation before implementing a command-line proof of concept. Once it could generate a usable book interior, I expanded the shared implementation into a desktop writing environment.</p>
+<h3>Design philosophy</h3>
+<p>QTale separates manuscript content and semantic intent from publication presentation. The writing interface remains focused on prose, while reusable output profiles, title templates, and specialized tools support the surrounding creative and publication workflow. A single manuscript can produce an editorial PDF, a print-ready interior, and an EPUB without rewriting the source for each target.</p>
+</section>
+
+<section id="profile"><h2>Project Profile</h2>
+<dl class="project-profile"><dt>Development role</dt><dd>Sole developer and maintainer</dd><dt>Languages and framework</dt><dd>C++, Qt 5.15.2</dd><dt>Qt modules</dt><dd>Core, GUI, Widgets, Print Support, Text to Speech</dd><dt>Additional library</dt><dd>QtSpell</dd><dt>Primary platform</dt><dd>Linux; Windows and macOS builds not verified</dd><dt>Project status</dt><dd>Production use; ongoing development</dd><dt>Source availability</dt><dd>Private</dd><dt>Output formats</dt><dd>PDF, in-memory page previews, EPUB</dd></dl>
+<div class="table-container" tabindex="0" role="region" aria-label="Codebase scope"><table class="project-table"><caption>Codebase scope</caption><thead><tr><th scope="col">Component</th><th scope="col">C++ files</th><th scope="col">Lines</th></tr></thead><tbody><tr><th scope="row">Shared components</th><td>45</td><td>9,251</td></tr><tr><th scope="row">QTale desktop-specific</th><td>35</td><td>6,609</td></tr><tr><th scope="row">QPrompt</th><td>3</td><td>902</td></tr><tr><th scope="row">QRevise</th><td>5</td><td>831</td></tr><tr><th scope="row">Other command-line tools</th><td>8</td><td>1,736</td></tr><tr><th scope="row">Total</th><td>96</td><td>19,329</td></tr></tbody></table></div>
+<p>The desktop application and shared components account for 80 C++ files and 15,860 lines, with 12 additional Qt Designer interface definitions. Counts exclude comments and whitespace-only lines using a custom line-counting utility; brace-only lines are included. These are source-size measurements, not executable statement counts.</p>
+<ol class="project-timeline"><li><time datetime="2025-08-29">August 29, 2025</time><strong>Project established</strong><p>Initial development directory created.</p></li><li><time datetime="2026-04-08">April 8, 2026</time><strong>Publication proof of concept</strong><p>First CLI-generated interior compared with the existing biscuit book interior.</p></li><li><time datetime="2026-05-03">May 3, 2026</time><strong>Production adoption</strong><p>Ace of Spades migrated for continued writing and validation.</p></li><li><time datetime="2026-05-24">May 24, 2026</time><strong>Full migration</strong><p>Existing manuscripts transferred into QTale.</p></li><li><time datetime="2026-12">December 2026</time><strong>Continued development</strong><p>Production use, publication, mapping, and narration.</p></li></ol>
+</section>
+
+<section id="architecture"><h2>Architecture and Design</h2>
+<h3>Modular application architecture</h3>
+<p>The source tree separates shared implementation, command-line tools, and desktop-specific interface code. Project loading, traversal, markup processing, and output generation are reusable independently of the main window. Standalone tools and prototypes exercise shared functionality before integration into the full application.</p>
+<figure class="project-figure">
+    <a href="/images/projects/qtale/architecture.svg"><img src="/images/projects/qtale/architecture.svg" alt="Desktop and command-line tools connected to shared components and filesystem data" loading="lazy"></a>
+    <figcaption>Conceptual shared-component architecture; not a complete dependency graph.</figcaption>
+</figure>
+<h3>Hierarchical project persistence</h3>
+<p>Projects are directories with a .qtale extension. JSON structure definitions describe named and ordered nodes, and the filesystem mirrors the manuscript hierarchy. A series contains books; a book organizes manuscript sections, chapters, scenes, front matter, back matter, and notes. Reusable title formats may be shared across a series. Each node directory may contain contents.mml and notes.md; missing content files represent empty content rather than an error.</p>
+<figure class="project-figure">
+    <a href="/images/projects/qtale/project-hierarchy.svg"><img src="/images/projects/qtale/project-hierarchy.svg" alt="Illustrative series hierarchy and optional node content files" loading="lazy"></a>
+    <figcaption>Simplified hierarchy showing manuscript depth and node-local storage. Title formats and additional organizational details are omitted for clarity.</figcaption>
+</figure>
+<p>Canonical node paths are constructed by walking parent nodes and joining their directory names relative to the project root. This bounded-depth traversal avoids searching manuscript text or scanning the entire project to locate a document. Absolute paths are resolved against the current root, allowing projects to be relocated.</p>
+<details class="supporting-detail"><summary>Illustrative abbreviated project structure</summary><pre tabindex="0"><code>{
+    "name": "Example Series",
+    "type": "Series",
+    "nodes": [
+        "book01",
+        "book02",
+        {
+            "name": "Title Formats",
+            "path": "titleFormats",
+            "type": "TitleFormats",
+            "nodes": [
+                {
+                    "name": "Chapter",
+                    "path": "chapter",
+                    "type": "TitleFormat"
+                }
+            ]
+        }
+    ]
+}</code></pre></details>
+<h3>Minimal Markup Language (MML)</h3>
+<p>MML is a lightweight HTML-inspired manuscript representation. Ordinary lines are treated as paragraphs, with implicit body tags added during normalization. Explicit semantic tags identify specialized content, while familiar emphasis tags preserve bold and italics. Output profiles map semantic tags to target HTML elements and styles; for example, a body tag can become a paragraph with a body CSS class.</p>
+<p>The normalization stage handles scoped tags, image references, content inclusion, spacers, and raw markup regions. Active include paths are tracked to detect recursive references; unresolved or cyclic includes are reported and skipped. The compiler combines normalized content with title formats, substitutes variables, optionally applies smart typography and drop caps, and translates tags using the selected output profile. Unsupported output tags are checked against target-specific rules.</p>
+<h3>Configuration-driven publication</h3>
+<figure class="project-figure">
+    <a href="/images/projects/qtale/publication-pipeline.svg"><img src="/images/projects/qtale/publication-pipeline.svg" alt="Shared MML compilation feeding PDF, preview images and EPUB output" loading="lazy"></a>
+    <figcaption>Conceptual publication architecture with target-specific rendering and packaging.</figcaption>
+</figure>
+<p>Print profiles use physical page dimensions, typography, margins, pagination rules, and running headers and footers. EPUB profiles use reflowable XHTML and CSS with relative typography where appropriate. The shared compiler preserves manuscript intent while allowing these output models to differ.</p>
+<h3>Selective loading and scalability</h3>
+<p>The editor loads only the active node or chapter hierarchy rather than all manuscript documents. For printing, the application constructs an ordered list of logical document sections using inclusion and page-start settings. Each section is loaded, compiled, rendered, and released before the next section is processed. Book publication is restricted to book nodes; preview can operate on smaller selections.</p>
+<figure class="project-figure">
+    <a href="/images/projects/qtale/incremental-processing.svg"><img src="/images/projects/qtale/incremental-processing.svg" alt="Editing loads selected documents while publication processes successive logical sections" loading="lazy"></a>
+    <figcaption>Selective content loading and incremental print rendering. In-memory preview images accumulate separately.</figcaption>
+</figure>
+<p>Text-processing memory is primarily related to the active editing scope or largest logical print section, rather than the total word count of a series. Project metadata, rendering resources, and accumulated preview images still contribute to memory usage. There is no fixed manuscript word-count limit imposed by the project model. Multi-million-word collections are a design expectation, not a measured performance benchmark.</p>
+<h3>Externalized interface appearance</h3>
+<p>A custom XML palette authored and visually evaluated in Qt Designer is loaded by a QTale helper and applied application-wide. Interface colors can be changed without recompilation. Selectable themes and independently configurable syntax colors are possible future extensions, not current features.</p>
+</section>
+
+<section id="features"><h2>Key Features</h2>
+<h3>Manuscript editing and reusable templates</h3>
+<p>The editor combines plain-text MML storage with syntax highlighting and visual emphasis. Chapters display their scene documents together while preserving independent storage and organization. Rich-text paste preserves common emphasis from HTML or RTF sources. Markdown notes provide supplementary material without adding it to the manuscript.</p>
+<p>New books can inherit reusable project templates, front and back matter, title formats, and publication settings. Book-specific variables supply titles, numbering, ISBNs, and other metadata. Cross-book content references allow preview chapters to reuse existing manuscript text rather than maintain a duplicate.</p>
+<details class="supporting-detail"><summary>Cross-book preview reference</summary><pre tabindex="0" class="syntax-code"><code><span class="syntax-bracket">&lt;</span><span class="syntax-tag">spacer</span> <span class="syntax-attribute">height</span><span class="syntax-operator">=</span><span class="syntax-value">"30px"</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;</span><span class="syntax-tag">center</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;</span><span class="syntax-tag">chapter_title</span><span class="syntax-bracket">&gt;</span>CHAPTER 1<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">chapter_title</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;</span><span class="syntax-tag">chapter_subtitle</span><span class="syntax-bracket">&gt;</span>The Market in the Sands<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">chapter_subtitle</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">center</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;</span><span class="syntax-tag">spacer</span> <span class="syntax-attribute">height</span><span class="syntax-operator">=</span><span class="syntax-value">"60px"</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;</span><span class="syntax-tag">include</span> <span class="syntax-attribute">src</span><span class="syntax-operator">=</span><span class="syntax-value">"/book02/manuscript/section01/chapter01"</span><span class="syntax-bracket">&gt;</span></code></pre></details>
+<p>The heading in this example is supplied explicitly; the include directive retrieves the referenced chapter content and its child documents.</p>
+<h3>Saving and protective archival</h3>
+<p>Manual saving, document-switch saving, and an idle autosave timer reduce the risk of losing edits. Structural operations save pending content and request an archive when content has changed since the last snapshot. The operation is blocked if archival fails. Archives provide a recovery point for filesystem-backed changes; they are not a substitute for independent backups or a transactional filesystem.</p>
+<h3>Publication profiles and pagination</h3>
+<div class="figure-grid figure-grid-two"><figure class="project-figure">
+    <a href="/images/projects/qtale/publication-profile-html.png"><img src="/images/projects/qtale/publication-profile-html.png" alt="HTML translation configuration" loading="lazy"></a>
+    <figcaption>Semantic tag mappings and formatting properties.</figcaption>
+</figure>
+<figure class="project-figure">
+    <a href="/images/projects/qtale/publication-profile-print.png"><img src="/images/projects/qtale/publication-profile-print.png" alt="Print profile configuration" loading="lazy"></a>
+    <figcaption>Physical page layout and pagination controls.</figcaption>
+</figure></div>
+<p>Node inclusion, page-start behavior, recto or verso placement, vertical alignment, and blank-page insertion are configurable. For Today I Ate a Biscuit, part pages can begin on recto pages with vertically centered titles and an intentional blank verso afterward. Ace of Spades can omit organizational section nodes and print a continuous chapter sequence. The same hierarchy supports both layouts.</p>
+<h3>Semantic formatting across output formats</h3>
+<p>A fictional case file in Ace of Spades uses custom document and handwriting tags to distinguish the embedded record from surrounding prose. Each output profile determines how those tags are represented. The following shortened excerpt preserves the actual markup conventions while omitting the longer narrative passage.</p>
+<details class="supporting-detail"><summary>View original MML excerpt</summary><pre tabindex="0" class="syntax-code syntax-wrap"><code><span class="syntax-bracket">&lt;</span><span class="syntax-tag">document</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;</span><span class="syntax-tag">center</span><span class="syntax-bracket">&gt;</span><span class="syntax-bracket">&lt;</span><span class="syntax-tag">b</span><span class="syntax-bracket">&gt;</span>CASEFILE---ACE-12---DOUGLAS SMITH (DIAMONDS)<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">b</span><span class="syntax-bracket">&gt;</span><span class="syntax-bracket">&lt;/</span><span class="syntax-tag">center</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;</span><span class="syntax-tag">b</span><span class="syntax-bracket">&gt;</span>Date:<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">b</span><span class="syntax-bracket">&gt;</span> <span class="syntax-bracket">&lt;</span><span class="syntax-tag">handwriting</span><span class="syntax-bracket">&gt;</span>10/09, 22:14---03:30<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">handwriting</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;</span><span class="syntax-tag">b</span><span class="syntax-bracket">&gt;</span>Location:<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">b</span><span class="syntax-bracket">&gt;</span> <span class="syntax-bracket">&lt;</span><span class="syntax-tag">handwriting</span><span class="syntax-bracket">&gt;</span>47 East Merrick, penthouse<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">handwriting</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">document</span><span class="syntax-bracket">&gt;</span></code></pre></details>
+<div class="figure-grid figure-grid-three"><figure class="project-figure">
+    <a href="/images/projects/qtale/case-file-paperback.png"><img src="/images/projects/qtale/case-file-paperback.png" alt="Case file in paperback PDF" loading="lazy"></a>
+    <figcaption>Paperback presentation.</figcaption>
+</figure>
+<figure class="project-figure">
+    <a href="/images/projects/qtale/case-file-manuscript.png"><img src="/images/projects/qtale/case-file-manuscript.png" alt="Case file in editorial manuscript PDF" loading="lazy"></a>
+    <figcaption>Editorial manuscript presentation.</figcaption>
+</figure>
+<figure class="project-figure">
+    <a href="/images/projects/qtale/case-file-ebook.png"><img src="/images/projects/qtale/case-file-ebook.png" alt="Case file in EPUB reader" loading="lazy"></a>
+    <figcaption>Reflowable ebook presentation with embedded typography.</figcaption>
+</figure></div>
+<details class="supporting-detail"><summary>View corresponding generated XHTML excerpt</summary><pre tabindex="0" class="syntax-code syntax-wrap"><code><span class="syntax-bracket">&lt;</span><span class="syntax-tag">blockquote</span> <span class="syntax-attribute">class</span><span class="syntax-operator">=</span><span class="syntax-value">"document"</span><span class="syntax-bracket">&gt;</span><span class="syntax-bracket">&lt;</span><span class="syntax-tag">div</span> <span class="syntax-attribute">class</span><span class="syntax-operator">=</span><span class="syntax-value">"center"</span><span class="syntax-bracket">&gt;</span><span class="syntax-bracket">&lt;</span><span class="syntax-tag">b</span><span class="syntax-bracket">&gt;</span>CASEFILE&amp;#8212;ACE-12&amp;#8212;DOUGLAS SMITH (DIAMONDS)<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">b</span><span class="syntax-bracket">&gt;</span><span class="syntax-bracket">&lt;/</span><span class="syntax-tag">div</span><span class="syntax-bracket">&gt;</span><span class="syntax-bracket">&lt;/</span><span class="syntax-tag">blockquote</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;</span><span class="syntax-tag">blockquote</span> <span class="syntax-attribute">class</span><span class="syntax-operator">=</span><span class="syntax-value">"document"</span><span class="syntax-bracket">&gt;</span><span class="syntax-bracket">&lt;</span><span class="syntax-tag">b</span><span class="syntax-bracket">&gt;</span>Date:<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">b</span><span class="syntax-bracket">&gt;</span> <span class="syntax-bracket">&lt;</span><span class="syntax-tag">span</span> <span class="syntax-attribute">class</span><span class="syntax-operator">=</span><span class="syntax-value">"handwriting"</span><span class="syntax-bracket">&gt;</span>10/09, 22:14&amp;#8212;03:30<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">span</span><span class="syntax-bracket">&gt;</span><span class="syntax-bracket">&lt;/</span><span class="syntax-tag">blockquote</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;</span><span class="syntax-tag">blockquote</span> <span class="syntax-attribute">class</span><span class="syntax-operator">=</span><span class="syntax-value">"document"</span><span class="syntax-bracket">&gt;</span><span class="syntax-bracket">&lt;</span><span class="syntax-tag">b</span><span class="syntax-bracket">&gt;</span>Location:<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">b</span><span class="syntax-bracket">&gt;</span> <span class="syntax-bracket">&lt;</span><span class="syntax-tag">span</span> <span class="syntax-attribute">class</span><span class="syntax-operator">=</span><span class="syntax-value">"handwriting"</span><span class="syntax-bracket">&gt;</span>47 East Merrick, penthouse<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">span</span><span class="syntax-bracket">&gt;</span><span class="syntax-bracket">&lt;/</span><span class="syntax-tag">blockquote</span><span class="syntax-bracket">&gt;</span></code></pre></details>
+<h3>Automated structural typography</h3>
+<p>Chapter title formats substitute chapter numbers and titles automatically. The Ace of Spades paperback uses a reusable decorative heading with spade symbols, while the editorial profile uses a conventional manuscript layout. Drop caps and first-paragraph formatting are controlled by the output profile rather than manually inserted into every chapter.</p>
+<details class="supporting-detail"><summary>View Ace of Spades chapter title format</summary><pre tabindex="0" class="syntax-code"><code><span class="syntax-bracket">&lt;</span><span class="syntax-tag">spacer</span> <span class="syntax-attribute">height</span><span class="syntax-operator">=</span><span class="syntax-value">"30px"</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;</span><span class="syntax-tag">raw</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;</span><span class="syntax-tag">center</span><span class="syntax-bracket">&gt;</span><span class="syntax-bracket">&lt;</span><span class="syntax-tag">table</span><span class="syntax-bracket">&gt;</span><span class="syntax-bracket">&lt;</span><span class="syntax-tag">tr</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;</span><span class="syntax-tag">spade_left</span><span class="syntax-bracket">&gt;</span>♠<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">spade_left</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;</span><span class="syntax-tag">chapter_text</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;</span><span class="syntax-tag">chapter_title</span><span class="syntax-bracket">&gt;</span>CHAPTER {Chapter#}<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">chapter_title</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;</span><span class="syntax-tag">chapter_subtitle</span><span class="syntax-bracket">&gt;</span>{ChapterTitle}<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">chapter_subtitle</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">chapter_text</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;</span><span class="syntax-tag">spade_right</span><span class="syntax-bracket">&gt;</span>♠<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">spade_right</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">tr</span><span class="syntax-bracket">&gt;</span><span class="syntax-bracket">&lt;/</span><span class="syntax-tag">table</span><span class="syntax-bracket">&gt;</span><span class="syntax-bracket">&lt;/</span><span class="syntax-tag">center</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;/</span><span class="syntax-tag">raw</span><span class="syntax-bracket">&gt;</span>
+<span class="syntax-bracket">&lt;</span><span class="syntax-tag">spacer</span> <span class="syntax-attribute">height</span><span class="syntax-operator">=</span><span class="syntax-value">"60px"</span><span class="syntax-bracket">&gt;</span></code></pre></details>
+<div class="figure-grid figure-grid-two"><figure class="project-figure">
+    <a href="/images/projects/qtale/chapter-opening-paperback.png"><img src="/images/projects/qtale/chapter-opening-paperback.png" alt="Decorative paperback chapter opening" loading="lazy"></a>
+    <figcaption>Publication typography and reusable chapter heading.</figcaption>
+</figure>
+<figure class="project-figure">
+    <a href="/images/projects/qtale/chapter-opening-manuscript.png"><img src="/images/projects/qtale/chapter-opening-manuscript.png" alt="Editorial manuscript chapter opening" loading="lazy"></a>
+    <figcaption>Editorial formatting from the same manuscript.</figcaption>
+</figure></div>
+<h3>Integrated mapping and spatial measurement</h3>
+<p>Imported map images support configurable scale and units, named paths, linear and quadratic curve segments, segment subdivision, and interactive path inspection. Authors can measure travel distances from either end of a path or between selected points. Path appearance and visibility are configurable independently of the source image.</p>
+<figure class="project-figure">
+    <a href="/images/projects/qtale/map-inspection.png"><img src="/images/projects/qtale/map-inspection.png" alt="QTale map editor displaying a path and distance inspection controls" loading="lazy"></a>
+    <figcaption>Interactive path measurement supports geographically consistent narrative planning.</figcaption>
+</figure>
+<h3>Text-to-speech editorial review</h3>
+<p>Sentence-level narration uses QtTextToSpeech with system speech services. Playback can follow the manuscript across editor boundaries, highlight the active sentence independently of the editing cursor, or speak a selected passage. Global and project-specific pronunciation dictionaries support invented names and terminology.</p>
+<figure class="project-figure">
+    <a href="/images/projects/qtale/narration-playback.png"><img src="/images/projects/qtale/narration-playback.png" alt="Manuscript editor with narration controls and highlighted sentence" loading="lazy"></a>
+    <figcaption>Narration follows the text while preserving the editing workflow.</figcaption>
+</figure>
+<figure class="project-figure">
+    <a href="/images/projects/qtale/narration-configuration.png"><img src="/images/projects/qtale/narration-configuration.png" alt="Narration settings and pronunciation configuration" loading="lazy"></a>
+    <figcaption>Voice parameters and pronunciation overrides.</figcaption>
+</figure>
+<h3>PDF, preview, and EPUB generation</h3>
+<p>PDF generation and page-image preview share pagination and painting logic. EPUB export shares manuscript compilation but uses dedicated XHTML and packaging components. A sample EPUB can be generated using the first three chapters and eligible front and back matter. Full EPUB generation is operational; the final ebook profile configuration interface remains under development.</p>
+<figure class="project-figure">
+    <a href="/images/projects/qtale/print-preview.png"><img src="/images/projects/qtale/print-preview.png" alt="QTale print preview displaying rendered book pages" loading="lazy"></a>
+    <figcaption>In-memory page images use the same document rendering logic as PDF output.</figcaption>
+</figure>
+</section>
+
+<section id="challenges"><h2>Engineering Challenges</h2>
+<h3>One manuscript, multiple publication targets</h3>
+<p>The central design challenge was preserving semantic formatting while supporting both Qt's rich-text rendering subset and reflowable EPUB XHTML. MML provides a common source representation, while target mappings control element names, CSS classes or inline styles, and target-specific compatibility adjustments. Reusable title formats and smart typography eliminate repeated source edits.</p>
+<h3>Custom pagination and rendering</h3>
+<p>An early implementation using QStaticText for manuscript bodies encountered clipping problems at page boundaries. QTextDocument's pagination and page-specific painting provided a better foundation. Headers and footers remain separately rendered, with reserved space based on their configured or measured height and spacing. Body layout uses the remaining page area, with physical and relative page numbering, section restarts, and left/right running elements.</p>
+<p>Rather than subclass QPagedPaintDevice, whose public construction differs between Qt 5 and Qt 6, I defined an application-specific PagedPrinter interface. PdfPrinter delegates to QPdfWriter; PagedPixmapWriter creates QPixmap pages. This allows shared rendering logic without relying on subclassing the framework's paged paint device. Qt 6 compatibility has not been verified.</p>
+<figure class="project-figure">
+    <a href="/images/projects/qtale/printer-abstraction.svg"><img src="/images/projects/qtale/printer-abstraction.svg" alt="DocumentPrinter uses PagedPrinter with PDF and pixmap implementations" loading="lazy"></a>
+    <figcaption>Application-defined rendering abstraction separates pagination from output device implementation.</figcaption>
+</figure>
+<p>Printing disables manuscript editing while reporting progress and allowing cancellation. Incremental processing limits retained manuscript content; preview intentionally retains rendered images.</p>
+<h3>Filesystem-backed structural editing</h3>
+<p>Moving nodes requires coordinating directory names, numbering, parent relationships, and tree-widget state. Sibling swaps use a collision-checked temporary directory name and attempt to reverse completed renames if a later rename fails. Cross-parent moves are restricted to appropriate boundary chapters or scenes, preserving narrative order while updating numbering. Pre-edit snapshots provide a recovery path when a structural operation cannot complete. These operations are not fully transactional.</p>
+<h3>Computational geometry and numerical approximation</h3>
+<p>A path position is represented by a segment index and normalized parameter t. Linear segment distances use Euclidean length scaled by the parameter interval. Quadratic curve distances are approximated by summing 32 sampled chord lengths over the requested interval. Distances between positions combine the partial first segment, intervening complete segments, and partial final segment.</p>
+<details class="supporting-detail"><summary>Illustrative distance calculation (pseudocode)</summary><pre tabindex="0"><code>order positions a and b by segment index and t
+if a.segment == b.segment:
+    return segmentLength(a.segment, a.t, b.t)
+distance = segmentLength(a.segment, a.t, 1)
+for each segment strictly between a and b:
+    distance += segmentLength(segment, 0, 1)
+distance += segmentLength(b.segment, 0, b.t)
+return distance</code></pre></details>
+<p>Inspection markers are ordered by path position rather than click order. Two markers partition the path into three regions, allowing the cursor to report distances relative to the boundaries of its current region. Pixel distances are converted to the configured map units for display. Curve lengths are numerical approximations rather than exact arc lengths.</p>
+<h3>Asynchronous narration and system integration</h3>
+<p>Rather than implement a custom audio pipeline around Piper, I used an existing Speech Dispatcher integration through QtTextToSpeech. A narration controller manages stopped, playing, paused, and selection playback states, advances through sentences on engine state changes, and coordinates editor transitions through Qt signals. Sentence boundary detection accounts for markup and selected abbreviations; it is not a general natural-language parser.</p>
+<p>Short sentence requests also suit the external backend's behavior better than submitting entire chapters. Cancellation of large requests has caused problems in the external speech service; the application does not claim to eliminate backend failures.</p>
+<h3>EPUB packaging and font resolution</h3>
+<p>EPUBExporter compiles content using the electronic publication profile, while EPUBFile handles package structure and resources. Font resolution matches configured family, weight, and style, falls back to the nearest available weight for the same family and style, and can retry with normal style. Unresolved fonts produce a descriptive error. This is an application-specific resolution strategy, not a complete implementation of browser CSS font matching.</p>
+<h3>Development and validation</h3>
+<p>Shared components were exercised through standalone command-line tools and lightweight prototypes. Structural-edit testing used copies of real projects with added, removed, and moved nodes. Publication output was evaluated against existing interiors, PDF preflight checks, and EPUB validation in Calibre. Reproducible crashes were investigated with GDB, and memory sanitization was used to investigate less obvious buffer-access problems. Sustained production use complements these targeted checks; it does not establish exhaustive test coverage or guarantee absence of defects.</p>
+</section>
+
+<section id="results"><h2>Results and Accomplishments</h2>
+<div class="project-metrics"><div class="project-metric"><span class="metric-value">9</span><span class="metric-label">Project hierarchies</span></div><div class="project-metric"><span class="metric-value">11</span><span class="metric-label">Works containing manuscript text</span></div><div class="project-metric"><span class="metric-value">282</span><span class="metric-label">Chapters</span></div><div class="project-metric"><span class="metric-value">1,160</span><span class="metric-label">Scenes</span></div></div>
+<p>As of December 2026, QTale manages 666,836 words across 49 manuscript sections, 282 chapters, and 1,160 scenes. The seven-book Sophie's Journey project alone accounts for 444,861 words across its populated books. Counts include manuscript content and applicable prologues and epilogues, excluding supplementary notes and maps. These are actual production workload measurements, not maximum-capacity tests.</p>
+<div class="table-container" tabindex="0" role="region" aria-label="Production manuscript workload"><table class="project-table"><caption>Production manuscript workload</caption><thead><tr><th scope="col">Work or collection</th><th scope="col">Words</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">Ace of Spades</th><td>67,629</td><td>Published</td></tr><tr><th scope="row">Today I Ate a Biscuit</th><td>45,014</td><td>Published</td></tr><tr><th scope="row">The Quest for the Missing Button</th><td>49,002</td><td>In progress</td></tr><tr><th scope="row">The Distance Between Us</th><td>2,836</td><td>In progress</td></tr><tr><th scope="row">Call of the River</th><td>7,381</td><td>Anthology submission</td></tr><tr><th scope="row">The Paths We Choose</th><td>0</td><td>Project established</td></tr><tr><th scope="row">Void Star Arena</th><td>47,991</td><td>In progress</td></tr><tr><th scope="row">Cycle of Light</th><td>2,122</td><td>In progress</td></tr><tr><th scope="row">Sophie's Journey</th><td>444,861</td><td>Multiple books in development</td></tr><tr><th scope="row">Total</th><td>666,836</td><td>Nine project hierarchies</td></tr></tbody></table></div>
+<h3>Publication results</h3>
+<p>QTale generated the commercial paperback interior and full EPUB of Ace of Spades, along with its downloadable sample EPUB. It also generated private print interiors for Sophie's Wish, Sophie's Calling, and Sophie's Training. Today I Ate a Biscuit was originally published using Scrivener; its QTale-generated interior served as a comparative validation artifact.</p>
+<h3>Workflow automation and reuse</h3>
+<p>In my previous workflow, preserving emphasis required project-specific character styles and compilation mappings. QTale uses familiar markup for emphasis and reusable semantic mappings, with project-specific overrides for specialized content. Once profiles and title formats are configured, the same manuscript can be exported to different targets without repetitive source formatting. This reduces publication preparation effort in my own workflow; no controlled comparative time benchmark has been performed.</p>
+<h3>Responsible software stewardship</h3>
+<p>QTale remains private by choice. Distributing software that manages years of another author's creative work would require a level of support, validation, and recovery assurance beyond my current personal-development scope. Commercial distribution would also introduce ongoing support obligations. In my production use, occasional crashes have not been known to corrupt projects, although unsaved edits can be lost. This experience is not a guarantee of reliability for other users or environments.</p>
+<p>A possible future direction is a free, lightweight publication tool for my local writing community, reusing QTale's compilation and rendering components without the full manuscript editing environment. Authors could organize output sections, paste manuscript content, configure inclusion and pagination per target, and generate publication files. This remains a conditional proposal, dependent on whether it would provide meaningful value alongside existing formatting tools.</p>
+</section>
+
+<section id="skills"><h2>Technical Skills Demonstrated</h2>
+<div class="table-container" tabindex="0" role="region" aria-label="Technical competencies"><table class="project-table"><caption>Technical competencies</caption><thead><tr><th scope="col">Competency</th><th scope="col">Demonstrated application</th></tr></thead><tbody><tr><th scope="row">C++ and object-oriented design</th><td>Shared components, project nodes, rendering interfaces, desktop and CLI tools</td></tr><tr><th scope="row">Qt application development</th><td>Widgets, Designer, signals and slots, rich text, graphics views</td></tr><tr><th scope="row">Software architecture</th><td>Separation of interface, data model, compilation, rendering and packaging</td></tr><tr><th scope="row">Parsing and transformation</th><td>MML normalization, syntax highlighting, variable substitution, target mappings</td></tr><tr><th scope="row">Data modeling and persistence</th><td>Hierarchical JSON, canonical paths, node-local files, inherited settings</td></tr><tr><th scope="row">Filesystem operations</th><td>Collision avoidance, coordinated renames, archival and recovery</td></tr><tr><th scope="row">Computational geometry</th><td>Linear and quadratic segments, partial-path measurement</td></tr><tr><th scope="row">Numerical methods</th><td>Sampled curve lengths and unit conversion</td></tr><tr><th scope="row">Document rendering</th><td>Pagination, running elements, PDF and page images</td></tr><tr><th scope="row">Publication standards</th><td>HTML, XHTML, CSS, EPUB packaging and embedded fonts</td></tr><tr><th scope="row">Asynchronous integration</th><td>Narration state management and speech service integration</td></tr><tr><th scope="row">Defensive programming</th><td>Error reporting, include-cycle detection, recovery attempts</td></tr><tr><th scope="row">Testing and debugging</th><td>Prototypes, production validation, GDB, memory sanitization</td></tr><tr><th scope="row">Requirements and iterative development</th><td>Workflow analysis, pilot migration, sustained production use</td></tr></tbody></table></div>
+</section>
+
+<section id="materials"><h2>Supporting Materials</h2>
+<p>The screenshots on this page show the application and generated publication output. Select any figure to inspect its original image. The SVG diagrams are conceptual explanations of the implementation, and the expandable excerpts provide selectable examples of markup and data organization. Illustrative JSON and pseudocode are explicitly identified.</p>
+<p>QTale's complete source code is private. The published evidence is intended to demonstrate its engineering and practical results without distributing the application or exposing complete manuscripts.</p>
+<p>Commercial publication examples and the Ace of Spades sample are available through <a href="https://justinmdavis.com/">my author website</a>.</p>
+<p class="artifact-note">Project measurements and production observations reflect my own development and use as of December 2026. Planned functionality is distinguished from implemented features.</p>
+</section>
+    </main>
+    <footer><p>© 2026 Justin M. Davis</p></footer>
+</body>
+</html>
