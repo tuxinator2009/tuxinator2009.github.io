@@ -713,3 +713,30 @@ pre:focus-visible,
         padding-bottom: 0;
     }
 }
+
+/* Shared achievement presentation */
+.achievement-card {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--grid-gap);
+    margin: var(--grid-gap) 0;
+    padding: var(--card-padding);
+    border: 1px solid var(--color-border);
+    border-left: var(--callout-accent-width) solid var(--color-accent);
+    border-radius: var(--card-radius);
+    background: var(--color-card-background);
+}
+.achievement-symbol {
+    flex: 0 0 3.5rem;
+    padding: 0.75rem;
+    border-radius: var(--card-radius);
+    background: var(--color-primary);
+    color: var(--color-surface);
+}
+.achievement-symbol svg { display: block; width: 100%; height: auto; }
+.achievement-content { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; }
+.achievement-content h3 { margin: 0.25rem 0; }
+.achievement-meta { color: var(--color-footer-text); font-size: 0.9rem; }
+.achievement-content p:last-child { margin-bottom: 0; }
+.achievement-card a:focus-visible { outline: 2px solid var(--color-link); outline-offset: 3px; }
